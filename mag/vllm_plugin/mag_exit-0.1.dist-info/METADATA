@@ -1,0 +1,4 @@
+Metadata-Version: 2.1
+Name: mag_exit
+Version: 0.1
+Summary: MAG layer-12 exit plugin for vLLM (local, not installed)

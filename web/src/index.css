@@ -1,0 +1,62 @@
+/* Radix Themes for the components, Tailwind 4 for layout utilities.
+   Radix's stylesheets have no cascade layer of their own: they go into Tailwind's `components` layer, so
+   they override Tailwind's reset (base) while Tailwind utilities written on an element still win.
+   Only the color scales we use are imported (all 26 would be ~600 KB): cyan accent, slate (the gray
+   Radix pairs with cyan), gray, and red / amber / green for status. A new accent in theme.ts needs its
+   scale here too. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "@radix-ui/themes/tokens/base.css" layer(components);
+@import "@radix-ui/themes/tokens/colors/gray.css" layer(components);
+@import "@radix-ui/themes/tokens/colors/slate.css" layer(components);
+@import "@radix-ui/themes/tokens/colors/cyan.css" layer(components);
+@import "@radix-ui/themes/tokens/colors/red.css" layer(components);
+@import "@radix-ui/themes/tokens/colors/amber.css" layer(components);
+@import "@radix-ui/themes/tokens/colors/green.css" layer(components);
+@import "@radix-ui/themes/components.css" layer(components);
+@import "@radix-ui/themes/utilities.css" layer(components);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* the DeepLethe wordmark's typeface (from the official site's logo assets); the "MAG" name uses it too */
+@font-face {
+  font-family: "Marcellus SC";
+  src: url("/fonts/marcellus-sc-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* motion: what the model is doing now (a light sweeping through the text), and things arriving */
+.mag-shimmer {
+  background: linear-gradient(90deg, var(--gray-11) 0%, var(--gray-11) 38%, var(--accent-9) 50%, var(--gray-11) 62%, var(--gray-11) 100%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: mag-shimmer 1.8s linear infinite;
+}
+@keyframes mag-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+.mag-enter { animation: mag-enter 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes mag-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mag-shimmer, .mag-enter { animation: none; }
+  .mag-shimmer { color: var(--gray-11); }
+}
+
+/* the model view's notes: the leader draws itself (pathLength=1), the dot pops, the note slides in after the line */
+.mag-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: mag-draw 0.32s cubic-bezier(0.4, 0, 0.2, 1) 0.06s forwards; }
+@keyframes mag-draw { to { stroke-dashoffset: 0; } }
+.mag-pop { transform-box: fill-box; transform-origin: center; animation: mag-pop 0.2s ease-out both; }
+@keyframes mag-pop { from { transform: scale(0); } to { transform: scale(1); } }
+.mag-note { animation: mag-note 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) 0.26s both; }
+@keyframes mag-note { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .mag-draw { animation: none; stroke-dashoffset: 0; }
+  .mag-pop, .mag-note { animation: none; }
+}

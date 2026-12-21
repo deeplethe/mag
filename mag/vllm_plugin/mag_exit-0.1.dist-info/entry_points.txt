@@ -1,0 +1,5 @@
+[vllm.general_plugins]
+mag_exit = mag_exit:register
+
+[vllm.endpoint_plugins]
+mag_score = mag_exit:MagScorePlugin
