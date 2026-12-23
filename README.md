@@ -9,9 +9,10 @@
 
 <div align="center">
 
-[Why it matters](#why-it-matters) · [Results](#results) · [What each stage needs](#what-makes-it-work-what-each-stage-needs) · [How a query runs](#how-a-query-runs) · [Quick start](#quick-start) · [Configuration](#configuration)
+[Why it matters](#why-it-matters) · [Results](#results) · [What each stage needs](#what-makes-it-work-what-each-stage-needs) · [How a query runs](#how-a-query-runs) · [Quick start](#quick-start) · [Configuration](#configuration) · [Citation](#citation)
 
 [![Stars](https://img.shields.io/github/stars/deeplethe/mag?style=flat-square&label=STARS&labelColor=161B22&color=2F9090&logo=github&logoColor=FFFFFF)](https://github.com/deeplethe/mag/stargazers)
+[![Paper](https://img.shields.io/badge/ARXIV-2612.37124-B31B1B?style=flat-square&labelColor=161B22&logo=arxiv&logoColor=FFFFFF)](https://arxiv.org/abs/2612.37124)
 [![Model](https://img.shields.io/badge/MODEL-DEEPLETHE%2FMAG--4B-2F9090?style=flat-square&labelColor=161B22&logo=huggingface&logoColor=FFFFFF)](https://huggingface.co/DeepLethe/MAG-4B)
 [![One GPU](https://img.shields.io/badge/RUNS%20ON-ONE%2024%20GB%20GPU-2F9090?style=flat-square&labelColor=161B22&logo=nvidia&logoColor=FFFFFF)](#speed-and-memory)
 [![Base model](https://img.shields.io/badge/BASE-QWEN3.5--4B-615CED?style=flat-square&labelColor=161B22)](https://huggingface.co/Qwen/Qwen3.5-4B)
@@ -47,7 +48,7 @@ passages.
 
 ## Results
 
-All numbers are from the paper. Recall@k: share of the gold evidence passages found in the top k. All@10: share of
+All numbers are from [the paper](https://arxiv.org/abs/2612.37124). Recall@k: share of the gold evidence passages found in the top k. All@10: share of
 questions with every gold passage in the top 10.
 
 ### Multi-hop evidence retrieval
@@ -246,8 +247,22 @@ The stage code in `mag/_core` is the research code of the paper, unchanged excep
 ## Paper and model
 
 - Model: https://huggingface.co/DeepLethe/MAG-4B
-- Paper: "The RAG Pipeline Inside One Model" (DeepLethe, 2026)
+- Paper: [MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters](https://arxiv.org/abs/2612.37124)
 - Contact: info@deeplethe.com
+
+## Citation
+
+```bibtex
+@misc{yang2026mag,
+  title         = {{MAG}: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters},
+  author        = {Dongxu Yang and Yuyu Luo and Youmin Chen and Ying Zhao and Xiaojian Liao},
+  year          = {2026},
+  eprint        = {2612.37124},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2612.37124}
+}
+```
 
 ## License
 

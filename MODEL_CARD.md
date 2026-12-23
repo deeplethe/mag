@@ -22,6 +22,8 @@ One set of weights (Qwen3.5-4B with one merged adapter) does every step of the p
 There is no separate embedding model or reranker. Everything runs in one vLLM engine on one 24 GB GPU; the layer-4 and
 layer-12 exits come from the vLLM plugin in the code repository.
 
+Paper: [MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters](https://arxiv.org/abs/2612.37124)
+
 Code, serving package and HTTP API: https://github.com/deeplethe/mag
 
 ## Intended use
@@ -52,4 +54,14 @@ downstream reader (a person or an LLM) needs. MAG ranks evidence; it does not wr
 
 ## Citation
 
-Paper: "The RAG Pipeline Inside One Model" (forthcoming).
+```bibtex
+@misc{yang2026mag,
+  title         = {{MAG}: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters},
+  author        = {Dongxu Yang and Yuyu Luo and Youmin Chen and Ying Zhao and Xiaojian Liao},
+  year          = {2026},
+  eprint        = {2612.37124},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2612.37124}
+}
+```
