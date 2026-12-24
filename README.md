@@ -101,7 +101,7 @@ Two more collections outside the training data:
 
 | Collection | Result |
 |---|---|
-| Company documents (EnterpriseRAG-Bench, 3.7M passages, 470 questions) | Recall@10 within 0.2 points of Agentic SAG2 (gpt-6.1-sol + Jev); no significant difference at recall@5 or @10. About 20 s per question, 19.4 GB peak GPU memory |
+| Company documents (EnterpriseRAG-Bench, 3.7M passages, 470 questions) | Recall@10 within 0.2 points of SAG2 without its agent (BM25 + Jev); no significant difference at recall@5 or @10. About 20 s per question, 19.4 GB peak GPU memory |
 | Legal contracts (LegalBench-RAG) | Recall@8 40.0, against 28.6 for one bge search and 31.9 in the original paper |
 
 ### Speed and memory
