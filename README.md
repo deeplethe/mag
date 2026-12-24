@@ -67,6 +67,9 @@ SAG2 numbers are those reported by its authors; in both rows the agent calls SAG
 not; its evaluation questions were never seen in training. MAG is the mean of two runs; the 95% interval of its
 recall@10 is [94.0, 95.7].
 
+The per-question records of these runs, with a script that recomputes the MAG and Agentic SAG2 rows, are in
+[evaluation/musique](evaluation/musique).
+
 ### Other benchmarks
 
 Recall@5 on 1,000 questions per dataset.
@@ -266,4 +269,5 @@ The stage code in `mag/_core` is the research code of the paper, unchanged excep
 
 ## License
 
-Apache-2.0, see [LICENSE](LICENSE). The base model Qwen3.5-4B is released by its authors under Apache-2.0.
+Apache-2.0, see [LICENSE](LICENSE). The evaluation records carry their own terms, listed in
+[evaluation/musique](evaluation/musique#license). The base model Qwen3.5-4B is released by its authors under Apache-2.0.
