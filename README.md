@@ -39,7 +39,7 @@ passages.
 
 - **One model instead of three.** No separate embedding model or reranker to deploy, version and keep in sync:
   one set of weights (Qwen3.5-4B with one merged adapter), one inference engine.
-- **One 24 GB GPU.** 4.8 GiB of weights, 13.7 GB peak memory on an RTX 4090. Nothing leaves your machine.
+- **One 24 GB GPU.** 4.7 GiB of weights, 13.7 GB peak memory on an RTX 4090. Nothing leaves your machine.
 - **Evidence quality close to much larger systems.** On MuSiQue, MAG is within one point of recall@10 of Agentic
   SAG2, a pipeline that combines gpt-6.1-sol as the agent with the hosted Jev model as the passage scorer, and
   3 points above the same pipeline with an open 35B agent, which still uses Jev.
@@ -101,7 +101,7 @@ Two more collections outside the training data:
 
 | Collection | Result |
 |---|---|
-| Company documents (EnterpriseRAG-Bench, 3.7M passages, 470 questions) | Recall@10 within 0.2 points of SAG2 without its agent (BM25 + Jev); no significant difference at recall@5 or @10. About 20 s per question, 19.4 GB peak GPU memory |
+| Company documents (EnterpriseRAG-Bench, 3.7M passages, 470 questions) | Recall@10 within 0.2 points of SAG2 without its agent (BM25 + Jev); no significant difference at recall@5 or @10. About 20 s per question, 20.3 GB peak GPU memory |
 | Legal contracts (LegalBench-RAG) | Recall@8 40.0, against 28.6 for one bge search and 31.9 in the original paper |
 
 ### Speed and memory
@@ -117,8 +117,8 @@ One RTX 4090, one question at a time.
 
 | | Weights | Peak memory |
 |---|---|---|
-| **MAG, one engine** | 4.8 GiB | 13.7 GB |
-| bge-m3 + bge-reranker + the same agent | 6.9 GiB | 17.2 GB |
+| **MAG, one engine** | 4.7 GiB | 13.7 GB |
+| bge-m3 + bge-reranker + the same agent | 6.8 GiB | 17.2 GB |
 
 ## What makes it work: what each stage needs
 
