@@ -68,7 +68,8 @@ not; its evaluation questions were never seen in training. MAG is the mean of tw
 recall@10 is [94.0, 95.7].
 
 The per-question records of these runs, with a script that recomputes the MAG and Agentic SAG2 rows, are in
-[evaluation/musique](evaluation/musique).
+[evaluation/musique](evaluation/musique). The development set and the script that builds it are in
+[evaluation/musique_dev](evaluation/musique_dev).
 
 ### Other benchmarks
 
@@ -270,4 +271,4 @@ The stage code in `mag/_core` is the research code of the paper, unchanged excep
 ## License
 
 Apache-2.0, see [LICENSE](LICENSE). The evaluation records carry their own terms, listed in
-[evaluation/musique](evaluation/musique#license). The base model Qwen3.5-4B is released by its authors under Apache-2.0.
+[evaluation/musique](evaluation/musique#license) and [evaluation/musique_dev](evaluation/musique_dev#license). The base model Qwen3.5-4B is released by its authors under Apache-2.0.
